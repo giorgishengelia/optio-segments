@@ -59,12 +59,19 @@ the current state — it does not tell you the delta. This system tracks both.
 ▼
 
 [Delta Calculator]                ← diffs new membership against stored snapshot
+
 │
+
 ├──→ [segment_memberships] ← PostgreSQL snapshot updated
+
 ├──→ [delta_log]           ← permanent audit trail
+
 │
+
 ├──→ [UI Push]             ← WebSocket broadcast to all connected clients
+
 ├──→ [Campaign Consumer]   ← background process reacts to added/removed
+
 └──→ [Dependent Segments]  ← cascade: if A changed, re-evaluate B which filters by A
 
 ### Cascade logic
