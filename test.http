@@ -1,0 +1,80 @@
+### Health check
+GET http://localhost:8000/health
+
+### List all segments
+GET http://localhost:8000/segments
+
+### List all clients
+GET http://localhost:8000/clients
+
+### Get segment 1 members (should be empty before first evaluation)
+GET http://localhost:8000/segments/1/members
+
+### Evaluate segment 1 - Active buyers (last 30 days)
+POST http://localhost:8000/segments/1/evaluate
+
+### Evaluate segment 2 - VIP clients
+POST http://localhost:8000/segments/2/evaluate
+
+### Evaluate segment 3 - Risk group
+POST http://localhost:8000/segments/3/evaluate
+
+### Get segment 1 members after evaluation
+GET http://localhost:8000/segments/1/members
+
+### Get delta log for segment 1
+GET http://localhost:8000/segments/1/delta
+
+### Simulate a new transaction for client 3 (Nino - currently in risk group)
+POST http://localhost:8000/simulate/transaction
+Content-Type: application/json
+
+{
+  "client_id": 3,
+  "amount": 500.00
+}
+
+### Simulate 35 days passing (will push some active buyers out of 30-day window)
+POST http://localhost:8000/simulate/time
+Content-Type: application/json
+
+{
+  "days": 35
+}
+
+### Simulate field update - deactivate a client
+POST http://localhost:8000/simulate/field-update
+Content-Type: application/json
+
+{
+  "client_id": 7,
+  "field": "is_active",
+  "value": false
+}
+
+### Freeze the static segment (March campaign)
+POST http://localhost:8000/segments/4/freeze
+
+### Manually refresh the static segment
+POST http://localhost:8000/segments/4/refresh
+
+### Simulate bulk import
+POST http://localhost:8000/simulate/bulk
+
+### Check campaign consumer log
+GET http://localhost:8000/campaign/log
+
+### Health check now shows WebSocket connections
+GET http://localhost:8000/health
+
+### Fresh transaction to generate campaign log entries
+POST http://localhost:8000/simulate/transaction
+Content-Type: application/json
+
+{
+  "client_id": 5,
+  "amount": 600.00
+}
+
+### Check campaign log - should now have entries 
+GET http://localhost:8000/campaign/log
