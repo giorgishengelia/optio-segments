@@ -41,14 +41,23 @@ the current state — it does not tell you the delta. This system tracks both.
 ## Architecture
 
 [Data Change Event]
+
 │
+
 ▼
+
 [Debounce / Batch Layer]          ← chunks large imports, avoids 500 individual signals
+
 │
+
 ▼
+
 [Segment Evaluator]               ← re-runs filter rules per dynamic segment
+
 │
+
 ▼
+
 [Delta Calculator]                ← diffs new membership against stored snapshot
 │
 ├──→ [segment_memberships] ← PostgreSQL snapshot updated
